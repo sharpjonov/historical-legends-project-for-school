@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyuk Shaxslar Galereyasi | Tarix Xronikasi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">✦</span>
+      <span class="brand-title">11 - A</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Bosh sahifa</a></li>
+      <li><a href="shaxslar.html" class="active">Buyuk shaxslar</a></li>
+      <li><a href="xarita.html">Interaktiv xarita</a></li>
+      <li><a href="tahlil-test.html">Taqqoslash va Test</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <div class="section-header">
+      <span class="section-badge">Hayot Yo‘li Xronologiyasi</span>
+      <h1>Buyuk Tarixiy Shaxslar Galereyasi</h1>
+      <p>Shaxsni tanlang va gorizontal yillar shkalasi orqali uning bolalikdagi ko‘nikmalaridan buyuk g‘alabalarigacha bo‘lgan bosqichlarini kuzating.</p>
+    </div>
+
+    <!-- Выбор личности -->
+    <div class="person-tabs" id="personTabs"></div>
+
+    <!-- Горизонтальная шкала годов и этапов жизни -->
+    <div class="horizontal-timeline" id="horizontalTimeline"></div>
+
+    <!-- Карточка с местом под твой портрет и текстом рядом -->
+    <section class="biography-showcase">
+      <div class="portrait-frame">
+        <img id="stagePortrait" src="" alt="Tarixiy portret" />
+        <div class="portrait-placeholder" id="portraitPlaceholder">
+          <div style="font-size: 2.2rem;">🖼️</div>
+          <strong>Portret joyi</strong>
+          <p style="font-size: 0.85rem;">Ushbu bosqich rasmini <code>images/</code> papkasiga quyidagi nom bilan joylashtiring:</p>
+          <code id="expectedFileName">images/temur-1.jpg</code>
+        </div>
+        <div class="portrait-caption" id="portraitCaption"></div>
+      </div>
+
+      <div class="bio-content">
+        <h2 id="bioTitle"></h2>
+        <div class="bio-subtitle" id="bioSubtitle"></div>
+        <p class="bio-description" id="bioDescription"></p>
+
+        <div class="skills-achievements-box">
+          <h4 id="skillsBoxHeading">Asosiy ko‘nikmalar va yutuqlar:</h4>
+          <ul id="achievementsList"></ul>
+        </div>
+
+        <div>
+          <button class="easter-eggs-toggle" id="toggleEggsBtn">
+            🔍 Portretdagi yashirin ramzlarni (pasxalkalarni) ko‘rish
+          </button>
+          <div class="easter-eggs-list" id="easterEggsList" style="display: none;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/shaxslar.js"></script>
+</body>
+</html>

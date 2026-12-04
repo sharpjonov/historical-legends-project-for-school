@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kaizser</title>
+  <link rel="shortcut icon" href="./images/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">✦</span>
+      <span class="brand-title">11 - A</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Bosh sahifa</a></li>
+      <li><a href="shaxslar.html">Buyuk shaxslar</a></li>
+      <li><a href="xarita.html">Interaktiv xarita</a></li>
+      <li><a href="tahlil-test.html">Taqqoslash va Test</a></li>
+    </ul>
+  </nav>
+
+  <header class="h-hero">
+    <div class="h-hero-text">
+      <p class="h-kicker">XII–XVI asrlar, Markaziy Osiyo</p>
+      <h1>Karvonlar yo‘li <span id="spacebottomtitle">va uni boshqargan to‘rt hukmdor</span></h1>
+      <p class="h-lead">
+        Chingizxondan Boburgacha: bolalikdan shon-shuhrat cho‘qqisigacha. Davra atrofidagi ismni bosing — hukmdorning hayoti shu yerda ochiladi.
+      </p>
+      <div class="hero-actions">
+        <a href="shaxslar.html" class="btn btn-gold">Buyuk shaxslarni ochish</a>
+        <a href="xarita.html" class="btn btn-outline">Katta xaritaga o‘tish</a>
+      </div>
+    </div>
+
+    <div class="h-dial" id="dial" aria-label="To‘rt hukmdor">
+      <svg viewBox="0 0 520 520" aria-hidden="true">
+        <g class="ring-ticks" id="ticks"></g>
+        <circle class="progress" id="progress" cx="260" cy="260" r="232" transform="rotate(-90 260 260)" />
+        <circle class="ring-dash" cx="260" cy="260" r="205" />
+        <g class="ring-star">
+          <rect x="120" y="120" width="280" height="280" />
+          <rect x="120" y="120" width="280" height="280" transform="rotate(45 260 260)" />
+          <circle cx="260" cy="260" r="140" />
+        </g>
+        <circle class="core" cx="260" cy="260" r="126" />
+      </svg>
+
+      <button class="pill" type="button" data-i="0" style="--x:0px;--y:-224px"><i></i>Chingizxon</button>
+      <button class="pill" type="button" data-i="1" style="--x:224px;--y:0px"><i></i>Amir Temur</button>
+      <button class="pill" type="button" data-i="2" style="--x:0px;--y:224px"><i></i>Ulug‘bek</button>
+      <button class="pill" type="button" data-i="3" style="--x:-224px;--y:0px"><i></i>Bobur</button>
+
+      <div class="dial-core" aria-live="polite">
+        <span class="dial-era" id="d-era"></span>
+        <h2 id="d-name"></h2>
+        <span class="dial-years" id="d-years"></span>
+        <p id="d-text"></p>
+        <a id="d-link" href="shaxslar.html">Batafsil o‘qish →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="h-main">
+    <section class="h-section">
+      <div class="h-section-head">
+        <h2>Besh asr, to‘rt umr</h2>
+        <p>Hukmdorlar umri asrlar bo‘ylab qanday joylashgan: kim kim bilan bir davrda yashagan, o‘rtada qancha yil o‘tgan.</p>
+      </div>
+      <div class="t-scroll">
+        <div class="t-board" id="timeline">
+          <div class="t-cols" aria-hidden="true">
+            <span>XII asr</span>
+            <span>XIII asr</span>
+            <span>XIV asr</span>
+            <span>XV asr</span>
+            <span>XVI asr</span>
+          </div>
+          <div class="t-grid-body" id="timelineBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="h-section">
+      <div class="h-section-head">
+        <h2>Hukmdorlar</h2>
+        <p>Har birining hayoti 4 bosqichda — bolalikdan umr oxirigacha — yoritilgan.</p>
+      </div>
+      <div class="h-cards">
+        <a class="h-card c1" href="shaxslar.html?person=chingiz">
+          <span class="h-era">Dasht imperiyasi</span>
+          <h3>Chingizxon</h3>
+          <p>Tarqoq mo‘g‘ul qabilalarini birlashtirib, Tinch okeanidan Yevropagacha cho‘zilgan saltanat va «Yaso» qonunlarini yaratgan.</p>
+          <span class="h-age"><strong data-count="65">0</strong> yil umr</span>
+        </a>
+        <a class="h-card c2" href="shaxslar.html?person=temur">
+          <span class="h-era">Temuriylar renessansi</span>
+          <h3>Amir Temur</h3>
+          <p>Movarounnahrni ozod qilib, markazlashgan davlat qurgan va Samarqandni dunyo poytaxtiga aylantirgan Sohibqiron.</p>
+          <span class="h-age"><strong data-count="69">0</strong> yil umr</span>
+        </a>
+        <a class="h-card c3" href="shaxslar.html?person=ulugbek">
+          <span class="h-era">Ilm-fan cho‘qqisi</span>
+          <h3>Mirzo Ulug‘bek</h3>
+          <p>Samarqandda rasadxona qurdirib, 1018 ta yulduz jadvalini tuzgan astronom, matematik va ma’rifatparvar sulton.</p>
+          <span class="h-age"><strong data-count="55">0</strong> yil umr</span>
+        </a>
+        <a class="h-card c4" href="shaxslar.html?person=bobur">
+          <span class="h-era">Boburiylar sulolasi</span>
+          <h3>Zahiriddin Muhammad Bobur</h3>
+          <p>Farg‘ona shahzodasidan Buyuk Hindiston imperiyasi asoschisigacha yetgan sarkarda, shoir va «Boburnoma» muallifi.</p>
+          <span class="h-age"><strong data-count="47">0</strong> yil umr</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="h-fact">
+      <p id="fact-text"></p>
+      <button class="btn btn-outline" id="fact-btn" type="button">Yana bir fakt</button>
+    </section>
+  </main>
+
+
+  <script src="js/home.js"></script>
+</body>
+</html>

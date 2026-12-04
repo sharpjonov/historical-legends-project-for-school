@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taqqoslash va Bilimlar Sinovi | Tarix Xronikasi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">✦</span>
+      <span class="brand-title">11 - A</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Bosh sahifa</a></li>
+      <li><a href="shaxslar.html">Buyuk shaxslar</a></li>
+      <li><a href="xarita.html">Interaktiv xarita</a></li>
+      <li><a href="tahlil-test.html" class="active">Taqqoslash va Test</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <div class="section-header">
+      <span class="section-badge">Interaktiv Tahlil va Sinov</span>
+      <h1>Hukmdorlarni Taqqoslash va Tarixiy Test</h1>
+      <p>Ikki buyuk shaxsning harbiy qudrati hamda intellektual salohiyatini solishtiring, so‘ngra sayt materiallari asosida o‘z bilimingizni sinab ko‘ring.</p>
+    </div>
+
+    <div class="dual-interactive-grid">
+      <!-- 1. ИНТЕРАКТИВНОЕ СРАВНЕНИЕ ДВУХ ПРАВИТЕЛЕЙ -->
+      <section class="panel-card">
+        <h2 style="color: var(--gold-light); margin-bottom: 0.4rem;">1. Ikki hukmdorni taqqoslash</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          Harbiy qudrat, strategiya, hudud ko‘lami hamda intellektual va ilmiy meros bo‘yicha qiyosiy tahlil:
+        </p>
+
+        <div class="compare-selectors">
+          <select id="rulerSelectA" class="compare-select"></select>
+          <div class="vs-badge">VS</div>
+          <select id="rulerSelectB" class="compare-select"></select>
+        </div>
+
+        <div id="comparisonBarsContainer"></div>
+
+        <div class="compare-summary-grid" id="comparisonSummary"></div>
+      </section>
+
+      <!-- 2. ИНТЕРАКТИВНЫЙ ТЕСТ ПО МАТЕРИАЛАМ ПРЕДЫДУЩИХ СТРАНИЦ -->
+      <section class="panel-card">
+        <h2 style="color: var(--gold-light); margin-bottom: 0.4rem;">2. Bilimlar sinovi (5 ta savol)</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          Barcha savollar faqat ushbu saytdagi ma’lumotlar asosida tuzilgan. To‘g‘ri javoblarni belgilang:
+        </p>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+          <button class="btn btn-gold" id="checkQuizBtn">Natijani tekshirish</button>
+          <button class="btn btn-outline" id="resetQuizBtn">Qaytadan boshlash</button>
+        </div>
+
+        <div class="quiz-result-banner" id="quizResultBanner"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/tahlil-test.js"></script>
+</body>
+</html>

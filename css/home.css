@@ -1,0 +1,567 @@
+/* Bosh sahifa uchun qo'shimcha stillar (style.css dan keyin ulanadi) */
+:root {
+  --sand: #e9d8a6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.brand-icon {
+  font-size: 1rem;
+}
+
+/* ===== HERO ===== */
+.h-hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 5% 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.h-kicker {
+  color: var(--gold-light);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.h-hero h1 {
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+  color: var(--text-main);
+  font-weight: 700;
+  animation: rise 0.9s both;
+}
+
+#spacebottomtitle {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.62em;
+  font-weight: 400;
+  color: var(--gold-light);
+  line-height: 1.3;
+}
+
+.h-lead {
+  color: var(--text-muted);
+  font-size: 1.08rem;
+  max-width: 52ch;
+  margin-bottom: 2rem;
+  animation: rise 0.9s 0.15s both;
+}
+
+.h-hero .hero-actions {
+  animation: rise 0.9s 0.3s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Umumiy bo'limlar ===== */
+.h-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 5% 2rem;
+}
+
+.h-section {
+  padding: 4rem 0 1rem;
+}
+
+.h-section-head {
+  margin-bottom: 2rem;
+  max-width: 60ch;
+}
+
+.h-section-head h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.h-section-head p {
+  color: var(--text-muted);
+}
+
+/* ===== Kartalar ===== */
+.h-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.4rem;
+}
+
+.h-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.7rem;
+  border-radius: 18px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-top: 4px solid var(--accent, var(--secondary-light));
+  transition: background 0.25s, transform 0.25s, border-color 0.25s;
+}
+
+.h-card:hover,
+.h-card:focus-visible {
+  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+  border-color: var(--accent, var(--secondary-light));
+}
+
+.c1 { --accent: #c2603a; }
+.c2 { --accent: #b81d3d; }
+.c3 { --accent: #28a9b8; }
+.c4 { --accent: #34b58a; }
+
+.h-era {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.h-card h3 {
+  color: var(--text-main);
+  font-size: 1.25rem;
+}
+
+.h-card p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  flex: 1;
+}
+
+.h-age {
+  color: var(--text-main);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-gold);
+  padding-top: 0.8rem;
+}
+
+.h-age strong {
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+/* ===== Fakt ===== */
+.h-fact {
+  margin: 4rem 0 0;
+  padding: 2.2rem;
+  border-radius: 20px;
+  background: rgba(128, 0, 32, 0.14);
+  border: 1px dashed var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.h-fact p {
+  font-size: 1.12rem;
+  max-width: 62ch;
+  color: var(--sand);
+  min-height: 3.2em;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.25s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .h-hero {
+    grid-template-columns: 1fr;
+    padding-top: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== DIAL ===== */
+.h-dial {
+  --accent: #b81d3d;
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  justify-self: center;
+}
+
+.h-dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ring-ticks line {
+  stroke: rgba(184, 29, 61, 0.55);
+  stroke-width: 1.2;
+}
+
+.ring-ticks {
+  transform-origin: 260px 260px;
+  animation: spin 240s linear infinite reverse;
+}
+
+.ring-dash {
+  fill: none;
+  stroke: rgba(229, 169, 180, 0.45);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 7;
+}
+
+.ring-star {
+  transform-origin: 260px 260px;
+  animation: spin 160s linear infinite;
+  fill: none;
+  stroke: rgba(184, 29, 61, 0.45);
+  stroke-width: 1.4;
+}
+
+.ring-star circle {
+  stroke: rgba(229, 169, 180, 0.2);
+}
+
+.core {
+  fill: #161616;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  transition: stroke 0.45s ease;
+}
+
+.progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1458;
+  stroke-dashoffset: 1458;
+  transition: stroke 0.45s ease;
+}
+
+.progress.run {
+  animation: fill 6s linear forwards;
+}
+
+.h-dial.paused .progress {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pill {
+  --s: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(var(--s));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: var(--bg-main);
+  border: 1px solid var(--border-gold);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  white-space: nowrap;
+  z-index: 3;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.25s;
+}
+
+.pill i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  flex-shrink: 0;
+}
+
+.pill[data-i="0"] { --c: #c2603a; }
+.pill[data-i="1"] { --c: #b81d3d; }
+.pill[data-i="2"] { --c: #28a9b8; }
+.pill[data-i="3"] { --c: #34b58a; }
+
+.pill:hover {
+  --s: 1.05;
+  color: var(--text-main);
+  border-color: var(--c);
+}
+
+.pill.on {
+  --s: 1.05;
+  background: var(--c);
+  border-color: var(--c);
+  color: #141414;
+}
+
+.pill.on i {
+  background: #141414;
+}
+
+.dial-core {
+  position: absolute;
+  inset: 23%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  z-index: 2;
+}
+
+.dial-core.swap {
+  animation: swap 0.45s ease both;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dial-era {
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.dial-core h2 {
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.dial-years {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.dial-core p {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  max-width: 25ch;
+}
+
+.dial-core a {
+  margin-top: 0.35rem;
+  color: var(--gold-light);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ===== DAVRLAR TAXTASI ===== */
+.t-scroll {
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-lg);
+}
+
+.t-board {
+  position: relative;
+  min-width: 820px;
+  padding: 3.4rem 1.25rem 1.8rem;
+}
+
+.t-cols {
+  position: absolute;
+  inset: 0 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  pointer-events: none;
+}
+
+.t-cols span {
+  border-left: 1px dashed rgba(229, 169, 180, 0.2);
+  padding: 0.85rem 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: rgba(229, 169, 180, 0.55);
+}
+
+.t-cols span:first-child {
+  border-left: 0;
+}
+
+.t-grid-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  z-index: 2;
+}
+
+.t-overlap {
+  position: absolute;
+  top: -0.6rem;
+  bottom: -0.4rem;
+  left: var(--s);
+  width: var(--w);
+  min-width: 6px;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(40, 169, 184, 0.24) 0 6px,
+    rgba(40, 169, 184, 0.08) 6px 12px
+  );
+  border-left: 1.5px solid var(--turquoise);
+  border-right: 1.5px solid var(--turquoise);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.t-overlap em {
+  position: absolute;
+  top: -1.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #7ee8f5;
+  background: rgba(20, 20, 20, 0.92);
+  border: 1px solid rgba(40, 169, 184, 0.45);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.t-row {
+  position: relative;
+  display: block;
+  margin-left: var(--s);
+  width: var(--w);
+  min-width: 155px;
+  text-decoration: none;
+  color: inherit;
+  z-index: 2;
+  padding: 0.45rem 0.65rem;
+  border-radius: 12px;
+  background: rgba(28, 28, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.t-row:hover,
+.t-row:focus-visible {
+  background: rgba(46, 37, 40, 0.95);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.t-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin-bottom: 0.45rem;
+}
+
+.t-label b {
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+
+.t-bar {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.t-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: width 1.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.t-board.in .t-bar i {
+  width: 100%;
+}
+
+.t-gap-row {
+  position: relative;
+  height: 1.5rem;
+  z-index: 2;
+}
+
+.t-gap {
+  position: absolute;
+  left: var(--s);
+  width: var(--w);
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.t-gap::before,
+.t-gap::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  border-top: 1px dashed rgba(229, 169, 180, 0.45);
+}
