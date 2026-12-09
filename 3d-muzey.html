@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Muzey va Eksponatlar | Tarix Xronikasi</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/muzey.css" />
+
+    <!-- 1. Globe.gl (3D-глобус Шёлкового пути на Three.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/globe.gl@2"></script>
+    <!-- 2. Google Model-Viewer (3D-модели артефактов .glb с hotspot-точками) -->
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"
+    ></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">✦</span>
+        <span class="brand-title">11 - A</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="shaxslar.html">Buyuk shaxslar</a></li>
+        <li><a href="xarita.html">Interaktiv xarita</a></li>
+        <li><a href="tahlil-test.html">Taqqoslash va Test</a></li>
+        <li><a href="3d-muzey.html" class="active">3D Muzey</a></li>
+      </ul>
+    </nav>
+
+    <main class="container">
+      <div class="section-header">
+        <span class="section-badge">WebGL • Three.js • 3D Eksponatlar</span>
+        <h1>Interaktiv 3D Tarix Muzeyi</h1>
+        <p>
+          To‘rtta noyob 3D texnologiya bir sahifada: Ipak yo‘li 3D globusi,
+          fazoviy portretlar halqasi, hajmli tarixiy eksponatlar va jonlangan 3D
+          kartochkalar.
+        </p>
+      </div>
+
+      <!-- БЫСТРАЯ НАВИГАЦИЯ ПО 4 ЗАЛАМ 3D-МУЗЕЯ -->
+      <div class="museum-jump-bar">
+        <a href="#hall-globe" class="jump-pill">1. 3D Ipak Yo‘li Globusi</a>
+        <a href="#hall-ring" class="jump-pill">2. Fazoviy 3D Galereya</a>
+        <a href="#hall-artifacts" class="jump-pill"
+          >3. 3D Tarixiy Eksponatlar</a
+        >
+        <a href="#hall-planets" class="jump-pill">4. Kosmosdagi 8 Sayyora</a>
+      </div>
+
+      <!-- =========================================================
+         ЗАЛ 1: 3D-ГЛОБУС ИМПЕРИЙ И ШЁЛКОВОГО ПУТИ (Globe.gl)
+    ========================================================== -->
+      <section class="museum-hall" id="hall-globe">
+        <div class="hall-head">
+          <div>
+            <span class="hall-tag">01-Zal • Three.js / Globe.gl</span>
+            <h2>Buyuk Ipak Yo‘li va Saltanatlar 3D Globusi</h2>
+            <p>
+              Shaharni tanlang yoki globusdagi istalgan nuqtaga bosing —
+              xaritada belgi (metka) qo‘yiladi va nuqta haqida ma’lumot chiqadi.
+            </p>
+          </div>
+          <div class="globe-city-buttons" id="globeCityButtons"></div>
+        </div>
+
+        <div class="globe-toolbar">
+          <div class="globe-legend">
+            <span class="legend-item">
+              <i class="legend-swatch" style="background: #f3c65f"></i>
+              Buyuk Ipak yo‘li asosiy karvon yo‘lagi
+            </span>
+            <span class="legend-item">
+              <i class="legend-swatch" style="background: #b81d3d"></i>
+              Tarixiy markazlar va saltanatlar
+            </span>
+            <span class="legend-item">
+              <i class="legend-swatch" style="background: #28a9b8"></i>
+              Siz qo‘ygan belgilar (metkalar)
+            </span>
+          </div>
+          <button type="button" class="globe-clear-btn" id="globeClearPinsBtn">
+            🗑 Belgilarni tozalash (<span id="globePinsCount">0</span>)
+          </button>
+        </div>
+
+        <div class="globe-stage-grid">
+          <div class="globe-canvas-wrap">
+            <div id="globeViz"></div>
+            <div class="globe-hint">
+              🖱️ Aylantirish: chap tugma • Yaqinlashtirish: g‘ildirak • Metka:
+              nuqtaga bosing
+            </div>
+          </div>
+
+          <aside class="globe-info-card">
+            <span class="section-badge" id="globeCityEra"
+              >Buyuk Ipak yo‘li tuguni</span
+            >
+            <h3 id="globeCityName">Samarqand</h3>
+            <p class="globe-ruler" id="globeCityRuler">
+              Amir Temur va Mirzo Ulug‘bek davri
+            </p>
+            <p class="globe-desc" id="globeCityDesc">
+              Buyuk Ipak yo‘lining yuragi, Temuriylar saltanatining poytaxti va
+              XV asr jahon astronomiyasi markazi.
+            </p>
+            <div class="globe-coords" id="globeCityCoords">
+              Koordinatalar: 39.65° N, 66.97° E
+            </div>
+
+            <div class="globe-pins-box">
+              <strong>Qo‘yilgan belgilar:</strong>
+              <div class="globe-pins-list" id="globePinsList">
+                <span>Hali belgi qo‘yilmagan — globusga bosing.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =========================================================
+         ЗАЛ 2: 3D-КОЛЬЦО ПОРТРЕТОВ В ПРОСТРАНСТВЕ (CSS 3D Cylinder)
+    ========================================================== -->
+      <section class="museum-hall" id="hall-ring">
+        <div class="hall-head">
+          <div>
+            <span class="hall-tag">02-Zal • Fazoviy 3D Karusel</span>
+            <h2>To‘rt Hukmdorning 3D Portretlar Halqasi</h2>
+            <p>
+              Portretlar halqasini sichqoncha bilan chapga-o‘ngga torting yoki
+              tugmalar orqali aylantiring. Har bir bosqich fazoda aylanadi.
+            </p>
+          </div>
+          <div class="ring-controls">
+            <button type="button" class="btn btn-outline" id="ringPrevBtn">
+              ← Oldingi
+            </button>
+            <button type="button" class="btn btn-outline" id="ringAutoBtn">
+              ⏸ Pauza
+            </button>
+            <button type="button" class="btn btn-gold" id="ringNextBtn">
+              Keyingi →
+            </button>
+          </div>
+        </div>
+
+        <div class="ring-viewport" id="ringViewport">
+          <div class="ring-stage" id="ringStage"></div>
+        </div>
+        <div class="ring-active-caption" id="ringCaption"></div>
+      </section>
+
+      <!-- =========================================================
+         ЗАЛ 3: 3D-МОДЕЛИ ИСТОРИЧЕСКИХ АРТЕФАКТОВ (<model-viewer>)
+    ========================================================== -->
+      <section class="museum-hall" id="hall-artifacts">
+        <div class="hall-head">
+          <div>
+            <span class="hall-tag">03-Zal • Google Model-Viewer 3D</span>
+            <h2>360° Hajmli Tarixiy Eksponatlar</h2>
+            <p>
+              Eksponatni har tomondan aylantirib ko‘ring va sirtidagi nuqtalar
+              ustiga bosib uning tarixiy vazifasini bilib oling.
+            </p>
+          </div>
+          <div class="artifact-tabs" id="artifactTabs"></div>
+        </div>
+
+        <div class="artifact-stage-grid">
+          <div class="model-viewer-box">
+            <model-viewer
+              id="artifactViewer"
+              src="models/astrolabe.glb"
+              alt="Tarixiy 3D eksponat"
+              camera-controls
+              auto-rotate
+              shadow-intensity="1.2"
+              exposure="1.05"
+              interaction-prompt="auto"
+            >
+              <!-- Интерактивные 3D-метки прямо на модели -->
+              <button
+                class="hotspot"
+                slot="hotspot-1"
+                data-position="0m 0.15m 0.05m"
+                data-normal="0m 0m 1m"
+              >
+                <span class="hotspot-dot">1</span>
+                <span class="hotspot-label" id="hotspotText1"
+                  >Asosiy o‘lchov halqasi</span
+                >
+              </button>
+              <button
+                class="hotspot"
+                slot="hotspot-2"
+                data-position="0.08m -0.05m 0.04m"
+                data-normal="0m 0m 1m"
+              >
+                <span class="hotspot-dot">2</span>
+                <span class="hotspot-label" id="hotspotText2"
+                  >Darajalar shkalasi</span
+                >
+              </button>
+            </model-viewer>
+
+            <!-- Встроенная запасная 3D-сцена на Three.js, если .glb файл ещё не загружен в models/ -->
+            <div
+              class="fallback-3d-wrap"
+              id="fallback3dWrap"
+              style="display: none"
+            >
+              <canvas id="fallback3dCanvas"></canvas>
+              <div class="fallback-badge" id="fallbackBadgeText">
+                Interaktiv 3D model (sichqoncha bilan aylantiring)
+              </div>
+            </div>
+          </div>
+
+          <aside class="artifact-info-card">
+            <span class="section-badge" id="artifactEra"
+              >XV asr • Samarqand</span
+            >
+            <h3 id="artifactTitle">Mirzo Ulug‘bek Usturlobi (Astrolyabiya)</h3>
+            <p id="artifactDesc" class="artifact-desc">
+              Osmon jismlarining balandligini o‘lchash, yulduzlar
+              koordinatalarini aniqlash va aniq vaqtni hisoblash uchun
+              ishlatilgan noyob astronomik asbob.
+            </p>
+            <div class="artifact-specs" id="artifactSpecs"></div>
+            <div class="model-file-tip" id="modelFileTip">
+              📁 3D fayl manzili: <code>models/astrolabe.glb</code>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =========================================================
+         ЗАЛ 4: KOSMOSDAGI 8 TA SAYYORA (3D Modellari)
+    ========================================================== -->
+    <section class="museum-hall" id="hall-planets">
+      <div class="hall-head">
+        <div>
+          <span class="hall-tag">04-Zal • 3D Kosmik Sayyoralar</span>
+          <h2>Kosmosdagi 8 Sayyoraning 3D Modellari</h2>
+          <p>Kosmik makonda aylanib turgan 8 ta sayyorani sichqoncha bilan aylantiring, sayyorani tanlang yoki ustiga bosing — uning xususiyatlari va Mirzo Ulug‘bek davri astronomiyasi bilan bog‘liqligi ochiladi.</p>
+        </div>
+        <div class="planetarium-controls" id="planetTabs"></div>
+      </div>
+
+      <div class="planetarium-stage-grid">
+        <div class="planetarium-canvas-wrap">
+          <canvas id="planets3dCanvas"></canvas>
+          <div class="planetarium-top-actions">
+            <button type="button" class="globe-clear-btn" id="toggleOrbitsBtn">🛸 Orbitalar: Yoqilgan</button>
+            <button type="button" class="globe-clear-btn" id="togglePlanetsSpinBtn">⏸ Pauza</button>
+          </div>
+          <div class="globe-hint">🪐 Aylantirish: chap tugma • Yaqinlashtirish: g‘ildirak • Sayyoraga bosing</div>
+        </div>
+
+        <aside class="planetarium-info-card">
+          <span class="section-badge" id="planetBadge">3D Sayyora • 1-sayyora</span>
+          <h3 id="planetName">Merkuriy</h3>
+          <p class="globe-ruler" id="planetSubtitle">Quyoshga eng yaqin sayyora • Tarixiy kuzatuv</p>
+          <p class="globe-desc" id="planetDesc">
+            Quyosh atrofida eng tez aylanadigan toshloq sayyora. Samarqand astronomlari «Ziji jadidi Ko‘ragoniy»da sayyoralar harakati jadvallarini tuzishda uning ko‘rinma harakatini ham hisobga olganlar.
+          </p>
+          <div class="sky-metrics">
+            <div class="sky-metric-item">
+              <span>Yil davomiyligi</span>
+              <strong id="planetYear">88 Yer kuni</strong>
+            </div>
+            <div class="sky-metric-item">
+              <span>Holati</span>
+              <strong id="planetFact">Kosmosdagi 8 sayyoradan biri</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/muzey.js"></script>
+  </body>
+</html>
